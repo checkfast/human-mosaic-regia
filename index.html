@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Human Mosaic · Regia</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,sans-serif}
+iframe{display:block;width:100%;height:100%;border:0;background:#000}
+#controls{position:fixed;top:10px;right:10px;z-index:2;display:flex;gap:8px;transition:opacity .2s}
+#controls.hidden{opacity:0;pointer-events:none}
+button{font:14px Arial,sans-serif;color:white;background:#202733;border:1px solid #65758a;border-radius:6px;padding:10px 14px;cursor:pointer}
+#status{position:fixed;top:12px;left:12px;background:#111;padding:8px;border-radius:4px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="status" role="status">Caricamento ledwall…</div>
+<iframe id="wall" title="Human Mosaic ledwall" allow="fullscreen" allowfullscreen src="https://script.google.com/macros/s/AKfycbwIQ4bP6RxXol5l0D-dPlgUIHKJw5Ctr4nn_utJz1mjGsZRDIoedZnvPUwnzrk1C2EybA/exec?view=wall"></iframe>
+<div id="controls"><button id="fullscreen">Schermo intero</button><button id="hide">Nascondi comandi</button></div>
+<script>
+const controls=document.getElementById('controls');
+const status=document.getElementById('status');
+document.getElementById('wall').addEventListener('load',()=>{status.hidden=true});
+document.getElementById('hide').addEventListener('click',()=>controls.classList.add('hidden'));
+document.getElementById('fullscreen').addEventListener('click',async()=>{
+  try { await document.documentElement.requestFullscreen(); controls.classList.add('hidden'); }
+  catch { status.textContent='Usa il comando Schermo intero del browser.'; status.hidden=false; }
+});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)controls.classList.remove('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')controls.classList.remove('hidden')});
+</script>
+</body>
+</html>
