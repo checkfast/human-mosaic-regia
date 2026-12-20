@@ -16,9 +16,13 @@ button{font:14px Arial,sans-serif;color:white;background:#202733;border:1px soli
 </head>
 <body>
 <div id="status" role="status">Caricamento ledwall…</div>
-<iframe id="wall" title="Human Mosaic ledwall" allow="fullscreen" allowfullscreen src="https://script.google.com/macros/s/AKfycbwIQ4bP6RxXol5l0D-dPlgUIHKJw5Ctr4nn_utJz1mjGsZRDIoedZnvPUwnzrk1C2EybA/exec?view=wall"></iframe>
+<iframe id="wall" title="Human Mosaic ledwall" allow="fullscreen" allowfullscreen data-src="https://script.google.com/macros/s/AKfycbwIQ4bP6RxXol5l0D-dPlgUIHKJw5Ctr4nn_utJz1mjGsZRDIoedZnvPUwnzrk1C2EybA/exec?view=wall"></iframe>
 <div id="controls"><button id="fullscreen">Schermo intero</button><button id="hide">Nascondi comandi</button></div>
 <script>
+const wall=document.getElementById('wall'),wallUrl=new URL(wall.dataset.src);
+const eventId=new URLSearchParams(location.search).get('event');
+if(eventId)wallUrl.searchParams.set('event',eventId);
+wall.src=wallUrl.href;
 const controls=document.getElementById('controls');
 const status=document.getElementById('status');
 document.getElementById('wall').addEventListener('load',()=>{status.hidden=true});
